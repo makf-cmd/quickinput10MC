@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>速成輸入法實戰挑戰賽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .key-philosophical { fill: #6366f1; } /* Indigo */
+        .key-strokes { fill: #ec4899; }       /* Pink */
+        .key-body { fill: #06b6d4; }          /* Cyan */
+        .key-shape { fill: #8b5cf6; }         /* Violet */
+        .key-special { fill: #f59e0b; }       /* Amber */
+        .key-other { fill: #cbd5e1; }         /* Gray */
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- 導覽列 -->
+    <nav class="bg-white border-b border-slate-200 py-4 px-6 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">⌨️</span>
+                <span class="text-xl font-bold tracking-tight text-indigo-600">速成輸入法挑戰賽</span>
+            </div>
+            <div id="score-badge" class="hidden bg-indigo-100 text-indigo-800 px-4 py-1.5 rounded-full text-sm font-bold">
+                當前得分: <span id="badge-score">0</span> / 100
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主內容區 -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- 左側：測驗與詳解區 (佔 7 格) -->
+        <section class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl shadow-slate-100 border border-slate-100">
+                <h1 class="text-3xl font-black text-slate-900 mb-2">文員技能檢定</h1>
+                <p class="text-slate-500 text-sm mb-6">本測驗共 10 題全新選擇題，每題 10 分。答題完畢後點擊底部「提交測驗」即可查看分數與詳細解析！</p>
+                
+                <form id="quiz-form" onsubmit="event.preventDefault(); submitQuiz();" class="space-y-8">
+                    <!-- 問題將由 JavaScript 動態生成 -->
+                    <div id="questions-container" class="space-y-8 divide-y divide-slate-100"></div>
+
+                    <!-- 提交按鈕 -->
+                    <div class="pt-6">
+                        <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-indigo-200 transition transform hover:-translate-y-0.5 active:translate-y-0">
+                            提交測驗，查看詳解
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 右側：SVG 視覺輔助工具箱 (佔 5 格) -->
+        <aside class="lg:col-span-5 space-y-6 lg:sticky lg:top-24 h-fit">
+            
+            <!-- 工具 1：SVG 24字根鍵盤 -->
+            <div class="bg-white rounded-3xl p-6 shadow-xl shadow-slate-100 border border-slate-100">
+                <h3 class="font-bold text-lg mb-4 flex items-center text-slate-800">
+                    <span class="mr-2">🧭</span> 24 倉頡字母視覺鍵盤
+                </h3>
+                
+                <!-- SVG 鍵盤地圖 -->
+                <svg viewBox="0 0 800 280" class="w-full h-auto drop-shadow-sm">
+                    <!-- Row 1: Q-P -->
+                    <g transform="translate(10, 10)">
+                        <!-- Q --> <rect x="0" y="0" width="70" height="70" rx="10" class="key-body" /> <text x="35" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">Q</text> <text x="35" y="55" fill="white" font-size="14" text-anchor="middle">手</text>
+                        <!-- W --> <rect x="80" y="0" width="70" height="70" rx="10" class="key-shape" /> <text x="115" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">W</text> <text x="115" y="55" fill="white" font-size="14" text-anchor="middle">田</text>
+                        <!-- E --> <rect x="160" y="0" width="70" height="70" rx="10" class="key-philosophical" /> <text x="195" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">E</text> <text x="195" y="55" fill="white" font-size="14" text-anchor="middle">水</text>
+                        <!-- R --> <rect x="240" y="0" width="70" height="70" rx="10" class="key-body" /> <text x="275" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">R</text> <text x="275" y="55" fill="white" font-size="14" text-anchor="middle">口</text>
+                        <!-- T --> <rect x="320" y="0" width="70" height="70" rx="10" class="key-shape" /> <text x="355" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">T</text> <text x="355" y="55" fill="white" font-size="14" text-anchor="middle">廿</text>
+                        <!-- Y --> <rect x="400" y="0" width="70" height="70" rx="10" class="key-special" /> <text x="435" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">Y</text> <text x="435" y="55" fill="white" font-size="14" text-anchor="middle">卜</text>
+                        <!-- U --> <rect x="480" y="0" width="70" height="70" rx="10" class="key-shape" /> <text x="515" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">U</text> <text x="515" y="55" fill="white" font-size="14" text-anchor="middle">山</text>
+                        <!-- I --> <rect x="560" y="0" width="70" height="70" rx="10" class="key-strokes" /> <text x="595" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">I</text> <text x="595" y="55" fill="white" font-size="14" text-anchor="middle">戈</text>
+                        <!-- O --> <rect x="640" y="0" width="70" height="70" rx="10" class="key-body" /> <text x="675" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">O</text> <text x="675" y="55" fill="white" font-size="14" text-anchor="middle">人</text>
+                        <!-- P --> <rect x="720" y="0" width="70" height="70" rx="10" class="key-body" /> <text x="755" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">P</text> <text x="755" y="55" fill="white" font-size="14" text-anchor="middle">心</text>
+                    </g>
+                    <!-- Row 2: A-L -->
+                    <g transform="translate(35, 90)">
+                        <!-- A --> <rect x="0" y="0" width="70" height="70" rx="10" class="key-philosophical" /> <text x="35" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">A</text> <text x="35" y="55" fill="white" font-size="14" text-anchor="middle">日</text>
+                        <!-- S --> <rect x="80" y="0" width="70" height="70" rx="10" class="key-shape" /> <text x="115" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">S</text> <text x="115" y="55" fill="white" font-size="14" text-anchor="middle">尸</text>
+                        <!-- D --> <rect x="160" y="0" width="70" height="70" rx="10" class="key-philosophical" /> <text x="195" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">D</text> <text x="195" y="55" fill="white" font-size="14" text-anchor="middle">木</text>
+                        <!-- F --> <rect x="240" y="0" width="70" height="70" rx="10" class="key-philosophical" /> <text x="275" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">F</text> <text x="275" y="55" fill="white" font-size="14" text-anchor="middle">火</text>
+                        <!-- G --> <rect x="320" y="0" width="70" height="70" rx="10" class="key-philosophical" /> <text x="355" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">G</text> <text x="355" y="55" fill="white" font-size="14" text-anchor="middle">土</text>
+                        <!-- H --> <rect x="400" y="0" width="70" height="70" rx="10" class="key-strokes" /> <text x="435" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">H</text> <text x="435" y="55" fill="white" font-size="14" text-anchor="middle">竹</text>
+                        <!-- J --> <rect x="480" y="0" width="70" height="70" rx="10" class="key-strokes" /> <text x="515" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">J</text> <text x="515" y="55" fill="white" font-size="14" text-anchor="middle">十</text>
+                        <!-- K --> <rect x="560" y="0" width="70" height="70" rx="10" class="key-strokes" /> <text x="595" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">K</text> <text x="595" y="55" fill="white" font-size="14" text-anchor="middle">大</text>
+                        <!-- L --> <rect x="640" y="0" width="70" height="70" rx="10" class="key-strokes" /> <text x="675" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">L</text> <text x="675" y="55" fill="white" font-size="14" text-anchor="middle">中</text>
+                    </g>
+                    <!-- Row 3: Z-M -->
+                    <g transform="translate(65, 170)">
+                        <!-- Z --> <rect x="0" y="0" width="70" height="70" rx="10" class="key-other" /> <text x="35" y="30" fill="#475569" font-weight="bold" font-size="20" text-anchor="middle">Z</text> <text x="35" y="55" fill="#475569" font-size="14" text-anchor="middle">通</text>
+                        <!-- X --> <rect x="80" y="0" width="70" height="70" rx="10" class="key-special" /> <text x="115" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">X</text> <text x="115" y="55" fill="white" font-size="14" text-anchor="middle">難</text>
+                        <!-- C --> <rect x="160" y="0" width="70" height="70" rx="10" class="key-philosophical" /> <text x="195" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">C</text> <text x="195" y="55" fill="white" font-size="14" text-anchor="middle">金</text>
+                        <!-- V --> <rect x="240" y="0" width="70" height="70" rx="10" class="key-shape" /> <text x="275" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">V</text> <text x="275" y="55" fill="white" font-size="14" text-anchor="middle">女</text>
+                        <!-- B --> <rect x="320" y="0" width="70" height="70" rx="10" class="key-philosophical" /> <text x="355" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">B</text> <text x="355" y="55" fill="white" font-size="14" text-anchor="middle">月</text>
+                        <!-- N --> <rect x="400" y="0" width="70" height="70" rx="10" class="key-strokes" /> <text x="435" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">N</text> <text x="435" y="55" fill="white" font-size="14" text-anchor="middle">弓</text>
+                        <!-- M --> <rect x="480" y="0" width="70" height="70" rx="10" class="key-strokes" /> <text x="515" y="30" fill="white" font-weight="bold" font-size="20" text-anchor="middle">M</text> <text x="515" y="55" fill="white" font-size="14" text-anchor="middle">一</text>
+                    </g>
+                </svg>
+
+                <!-- 分類圖例 -->
+                <div class="grid grid-cols-5 gap-2 mt-4 text-[10px] sm:text-xs text-center font-medium">
+                    <div class="px-2 py-1 rounded bg-indigo-50 border border-indigo-200 text-indigo-700">哲理 (A-G, C, B)</div>
+                    <div class="px-2 py-1 rounded bg-pink-50 border border-pink-200 text-pink-700">筆劃 (H-N, I, M)</div>
+                    <div class="px-2 py-1 rounded bg-cyan-50 border border-cyan-200 text-cyan-700">人身 (O-R)</div>
+                    <div class="px-2 py-1 rounded bg-violet-50 border border-violet-200 text-violet-700">字形 (S-W)</div>
+                    <div class="px-2 py-1 rounded bg-amber-50 border border-amber-200 text-amber-700">特殊 (Y, X)</div>
+                </div>
+            </div>
+
+            <!-- 工具 2：速成核心拆碼邏輯圖 -->
+            <div class="bg-white rounded-3xl p-6 shadow-xl shadow-slate-100 border border-slate-100">
+                <h3 class="font-bold text-lg mb-4 flex items-center text-slate-800">
+                    <span class="mr-2">📐</span> 核心拆字邏輯示意圖
+                </h3>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- 左右結構 -->
+                    <div class="bg-slate-50 p-4 rounded-2xl flex flex-col items-center">
+                        <span class="text-xs font-bold text-slate-500 mb-2">左右結構（以「明」為例）</span>
+                        <svg viewBox="0 0 160 120" class="w-full h-24">
+                            <!-- Left Block (日) -->
+                            <rect x="10" y="10" width="60" height="100" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+                            <text x="40" y="65" fill="#4f46e5" font-weight="bold" font-size="28" text-anchor="middle">日</text>
+                            <rect x="15" y="15" width="20" height="20" rx="3" fill="#4f46e5"/>
+                            <text x="25" y="29" fill="white" font-size="10" font-weight="bold" text-anchor="middle">首</text>
+                            
+                            <!-- Right Block (月) -->
+                            <rect x="90" y="10" width="60" height="100" rx="5" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+                            <text x="120" y="65" fill="#db2777" font-weight="bold" font-size="28" text-anchor="middle">月</text>
+                            <rect x="125" y="85" width="20" height="20" rx="3" fill="#db2777"/>
+                            <text x="135" y="99" fill="white" font-size="10" font-weight="bold" text-anchor="middle">尾</text>
+                        </svg>
+                        <span class="text-xs text-indigo-600 mt-2 font-mono font-bold">日(A) + 月(B)</span>
+                    </div>
+
+                    <!-- 上下結構 -->
+                    <div class="bg-slate-50 p-4 rounded-2xl flex flex-col items-center">
+                        <span class="text-xs font-bold text-slate-500 mb-2">上下結構（以「想」為例）</span>
+                        <svg viewBox="0 0 160 120" class="w-full h-24">
+                            <!-- Upper Block (相) -->
+                            <rect x="20" y="5" width="120" height="50" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+                            <text x="80" y="38" fill="#4f46e5" font-weight="bold" font-size="24" text-anchor="middle">相</text>
+                            <rect x="25" y="10" width="20" height="20" rx="3" fill="#4f46e5"/>
+                            <text x="35" y="24" fill="white" font-size="10" font-weight="bold" text-anchor="middle">首</text>
+                            
+                            <!-- Lower Block (心) -->
+                            <rect x="20" y="65" width="120" height="50" rx="5" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+                            <text x="80" y="98" fill="#db2777" font-weight="bold" font-size="24" text-anchor="middle">心</text>
+                            <rect x="115" y="90" width="20" height="20" rx="3" fill="#db2777"/>
+                            <text x="125" y="104" fill="white" font-size="10" font-weight="bold" text-anchor="middle">尾</text>
+                        </svg>
+                        <span class="text-xs text-indigo-600 mt-2 font-mono font-bold">木(D) + 心(P)</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="bg-slate-900 text-slate-400 py-8 px-6 text-center text-sm">
+        <p class="mb-2">© 2026 行政人員高效培訓小組 | 速成輸入法實戰挑戰系統</p>
+        <p class="text-xs text-slate-500">本網頁採用全響應式與原生 SVG 繪圖，旨在提供最流暢、最精準的中文輸入自學體驗。</p>
+    </footer>
+
+    <!-- 測驗與解析 JavaScript 邏輯 -->
+    <script>
+        // 題目資料集
+        const quizData = [
+            {
+                id: 1,
+                question: "日常辦公最常用的「港」字（如：香港），其速成編碼是？",
+                options: [
+                    "EC（水 + 金）",
+                    "ET（水 + 廿）",
+                    "EM（水 + 一）",
+                    "OC（人 + 金）"
+                ],
+                correctIndex: 0,
+                rationale: "「港」字左邊是三點水「氵」，首碼取「水」(E)；右邊「共」字底部是「八」，在輔助字形中歸類為「金」(C)，因此首尾碼為 EC。"
+            },
+            {
+                id: 2,
+                question: "公文常見的「職」字（如：職位、職責），首尾碼應如何拆解？",
+                options: [
+                    "SI（尸 + 戈）",
+                    "SJ（尸 + 十）",
+                    "OI（人 + 戈）",
+                    "HI（竹 + 戈）"
+                ],
+                correctIndex: 0,
+                rationale: "「職」字左邊為「耳」，首碼取「尸」(S)；右邊「戠」最尾筆劃為點，在倉頡/速成中取「戈」(I)，故正確編碼為 SI。"
+            },
+            {
+                id: 3,
+                question: "處理行政事務少不了「辦」字（如：辦事、辦公室），它的速成編碼是？",
+                options: [
+                    "YJ（卜 + 十）",
+                    "YC（卜 + 金）",
+                    "YI（卜 + 戈）",
+                    "JJ（十 + 十）"
+                ],
+                correctIndex: 0,
+                rationale: "「辦」字在倉頡拆碼為「卜十金戈十」(YJCJI)，速成精簡取首尾兩碼，因此首碼為「卜」(Y)，尾碼為「十」(J)，即 YJ。"
+            },
+            {
+                id: 4,
+                question: "辦公回覆常客「公」字（如：公文、公告），屬於上下結構，其速成編碼是？",
+                options: [
+                    "CI（金 + 戈）",
+                    "OI（人 + 戈）",
+                    "CO（金 + 人）",
+                    "MI（一 + 戈）"
+                ],
+                correctIndex: 0,
+                rationale: "「公」字上半部為「八」，首碼取「金」(C)；下半部為「厶」，尾碼取「戈」(I)，故速成編碼為 CI。"
+            },
+            {
+                id: 5,
+                question: "在速成/倉頡輸入法中，特殊鍵「難」(X) 用於無法按常規拆解的字。請問「臼」字在速成中應如何輸入？",
+                options: [
+                    "HX（竹 + 難）",
+                    "QX（手 + 難）",
+                    "HL（竹 + 中）",
+                    "WX（田 + 難）"
+                ],
+                correctIndex: 0,
+                rationale: "「臼」字屬於特殊字形，在倉頡中定義為「竹難」(HX)，由於只有兩碼，在速成中同樣直接輸入 HX 即可打出。"
+            },
+            {
+                id: 6,
+                question: "半包圍結構的「處」字（如：處理、處長），其速成拆碼原則與編碼是？",
+                options: [
+                    "YE（卜 + 水），先拆外圍「虍」再拆內部「夂」",
+                    "ED（水 + 木），先拆內部「夂」再拆外圍「處」的外框",
+                    "HE（竹 + 水），由上至下直接拆解",
+                    "YP（卜 + 心），按筆順最後一筆為點"
+                ],
+                correctIndex: 0,
+                rationale: "「處」字為半包圍結構，先取外部「虍」的首碼「卜」(Y)，再取內部「夂」的尾碼「水」(E)，因此編碼為 YE。"
+            },
+            {
+                id: 7,
+                question: "「務」字（如：服務、業務）的倉頡碼是 HEKS，請問在速成中它的首尾編碼是？",
+                options: [
+                    "HS（竹 + 尸）",
+                    "HK（竹 + 大）",
+                    "ES（水 + 尸）",
+                    "MS（一 + 尸）"
+                ],
+                correctIndex: 0,
+                rationale: "「務」字的完整倉頡碼是 HEKS。速成只保留首碼「竹」(H) 與尾碼「尸」(S)，所以輸入 HS 即可選字。"
+            },
+            {
+                id: 8,
+                question: "日常辦公必備的「電」字（如：電腦、電郵），其速成首尾碼分別對應哪兩個字根？",
+                options: [
+                    "MU（一 + 山）",
+                    "MB（一 + 月）",
+                    "LU（中 + 山）",
+                    "WU（田 + 山）"
+                ],
+                correctIndex: 0,
+                rationale: "「電」字上半部「雨」的首碼為「一」(M)；下半部「电」最後一筆是豎折鈎，在字形分類中歸為「山」(U)，因此首尾碼為 MU。"
+            },
+            {
+                id: 9,
+                question: "獨體字「事」字（如：事情、事項），其中間有橫豎交叉，其正確的速成編碼是？",
+                options: [
+                    "JN（十 + 弓）",
+                    "JM（十 + 一）",
+                    "LN（中 + 弓）",
+                    "JS（十 + 尸）"
+                ],
+                correctIndex: 0,
+                rationale: "「事」字首筆橫豎交叉取「十」(J)；最底部的筆劃「亅」在字形分類中歸為「弓」(N)，因此首尾碼為 JN。"
+            },
+            {
+                id: 10,
+                question: "速成輸入法的一大痛點是「重碼字」（如輸入 AP 會同時出現「意」、「慢」等）。遇到重碼時，文員應如何快速選取非首位的字？",
+                options: [
+                    "按空白鍵（Spacebar）翻頁，再按對應的數字鍵選字",
+                    "必須重敲鍵盤，直到該字排在首位",
+                    "連按兩次 Enter 鍵由系統隨機決定",
+                    "按 Z 鍵自動過濾其他重碼字"
+                ],
+                correctIndex: 0,
+                rationale: "輸入編碼後，若目標字不是預設的第一個字，應按下空白鍵（Spacebar）展開候選字面板，然後輸入該字對應的數字（1-9）進行選字。"
+            }
+        ];
+
+        // 動態生成題目
+        function renderQuiz() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            quizData.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = `pt-6 ${index > 0 ? 'mt-6' : ''}`;
+                questionDiv.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <span class="bg-indigo-100 text-indigo-800 font-black px-2.5 py-1 rounded-lg text-sm mt-0.5">${q.id}</span>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-800 text-base md:text-lg mb-4">${q.question}</h4>
+                            <div class="grid grid-cols-1 gap-3" id="q-${q.id}-options">
+                                ${q.options.map((opt, optIndex) => `
+                                    <label class="flex items-center space-x-3 p-4 rounded-2xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition relative overflow-hidden" id="label-q${q.id}-${optIndex}">
+                                        <input type="radio" name="q-${q.id}" value="${optIndex}" class="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-500">
+                                        <span class="text-sm font-medium text-slate-700">${opt}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                            <!-- 詳解解析面板 (預設隱藏) -->
+                            <div id="rational-q${q.id}" class="hidden mt-4 p-4 rounded-2xl text-sm border">
+                                <div class="font-bold mb-1" id="rational-title-q${q.id}"></div>
+                                <p id="rational-text-q${q.id}" class="text-slate-600"></p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        // 提交並計算成績
+        function submitQuiz() {
+            let score = 0;
+            const answers = {};
+
+            // 收集答案並檢查
+            quizData.forEach(q => {
+                const selected = document.querySelector(`input[name="q-${q.id}"]:checked`);
+                const selectedVal = selected ? parseInt(selected.value) : null;
+                answers[q.id] = selectedVal;
+
+                const rationaleDiv = document.getElementById(`rational-q${q.id}`);
+                const rationaleTitle = document.getElementById(`rational-title-q${q.id}`);
+                const rationaleText = document.getElementById(`rational-text-q${q.id}`);
+                
+                // 顯示詳解面板
+                rationaleDiv.classList.remove('hidden');
+                rationaleText.innerText = q.rationale;
+
+                // 標示答案狀態
+                q.options.forEach((opt, optIndex) => {
+                    const label = document.getElementById(`label-q${q.id}-${optIndex}`);
+                    
+                    // 重設樣式
+                    label.className = "flex items-center space-x-3 p-4 rounded-2xl border cursor-pointer transition relative overflow-hidden";
+                    
+                    if (optIndex === q.correctIndex) {
+                        // 正確答案標示為綠色
+                        label.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-900");
+                    } else if (selectedVal === optIndex) {
+                        // 讀者選錯的選項標示為紅色
+                        label.classList.add("bg-rose-50", "border-rose-500", "text-rose-900");
+                    } else {
+                        label.classList.add("bg-white", "border-slate-100", "opacity-60");
+                    }
+                });
+
+                // 判斷是否答對
+                if (selectedVal === q.correctIndex) {
+                    score += 10;
+                    rationaleTitle.innerHTML = "✅ 答對了！";
+                    rationaleTitle.className = "font-bold text-emerald-700";
+                    rationaleDiv.className = "mt-4 p-4 rounded-2xl text-sm border border-emerald-200 bg-emerald-50/30";
+                } else {
+                    rationaleTitle.innerHTML = "❌ 答錯了！";
+                    rationaleTitle.className = "font-bold text-rose-700";
+                    rationaleDiv.className = "mt-4 p-4 rounded-2xl text-sm border border-rose-200 bg-rose-50/30";
+                }
+            });
+
+            // 顯示上方得分看板
+            const scoreBadge = document.getElementById('score-badge');
+            const scoreValue = document.getElementById('badge-score');
+            scoreValue.innerText = score;
+            scoreBadge.classList.remove('hidden');
+
+            // 滾動到頂部以看見分數
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // 更改提交按鈕文字與狀態
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerText = `重新挑戰 (得分: ${score} / 100)`;
+            submitBtn.onclick = () => location.reload();
+        }
+
+        // 初始化渲染
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
